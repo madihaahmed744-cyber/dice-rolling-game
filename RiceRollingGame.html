@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rice Rolling Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        #output { margin-top: 20px; }
+        button { padding: 10px 20px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h1>Rice Rolling Game</h1>
+    <p>Try to roll the rice ball exactly <span id="target"></span> units to win.</p>
+    <button id="rollBtn">Roll the Rice Ball</button>
+    <div id="output"></div>
+
+    <script>
+        const TARGET_DISTANCE = 100;
+        const MIN_STEP = 1;
+        const MAX_STEP = 20;
+        let position = 0;
+        let moveCount = 0;
+
+        document.getElementById('target').textContent = TARGET_DISTANCE;
+
+        function rollRice() {
+            return Math.floor(Math.random() * (MAX_STEP - MIN_STEP + 1)) + MIN_STEP;
+        }
+
+        function updateOutput(msg) {
+            const div = document.getElementById('output');
+            const p = document.createElement('p');
+            p.textContent = msg;
+            div.appendChild(p);
+            div.scrollTop = div.scrollHeight;
+        }
+
+        document.getElementById('rollBtn').addEventListener('click', () => {
+            const step = rollRice();
+            position += step;
+            moveCount++;
+            updateOutput(`You rolled the rice ball ${step} units. Total: ${position} units.`);
+
+            if (position === TARGET_DISTANCE) {
+                updateOutput(`Congratulations! You reached the target in ${moveCount} moves. You win!`);
+                document.getElementById('rollBtn').disabled = true;
+            } else if (position > TARGET_DISTANCE) {
+                updateOutput('Oh no! You overshot the target and lost.');
+                document.getElementById('rollBtn').disabled = true;
+            } else {
+                updateOutput(`${TARGET_DISTANCE - position} units to go...`);
+            }
+        });
+    </script>
+</body>
+</html>
